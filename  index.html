@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service Excellence | Staff View</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#10B981;--gold-dim:#0B7355;--dark:#0A0A0A;--dark3:#1A1A1A;--dark4:#222;--surface:#161616;--border:#2A2A2A;--text:#F0EDE8;--tdim:#888;--tmuted:#555;--green:#2ECC71;--red:#E74C3C;--orange:#F39C12;}
+body.light{--dark:#F5F5F0;--dark3:#E8E8E3;--dark4:#DEDEDA;--surface:#FFFFFF;--border:#D0D0C8;--text:#1A1A1A;--tdim:#666;--tmuted:#999;}
+body.light .header{background:linear-gradient(180deg,#F0EDE8,#F5F5F0);}
+body.light .scard2{background:#FFFFFF;}
+body.light .tabs{background:#E8E8E3;}
+body.light .tab.active{background:#FFFFFF;}
+body.light .hentry{background:#F0EDE8;}
+body.light .hcatitem{background:#F5F5F0;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--dark);color:var(--text);min-height:100vh;}
+.header{background:linear-gradient(180deg,#0D0D0D,var(--dark));border-bottom:1px solid var(--border);padding:18px 36px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;backdrop-filter:blur(10px);flex-wrap:wrap;gap:10px;}
+.hbrand{display:flex;align-items:center;gap:14px;}
+.hlogo{width:38px;height:38px;border:1.5px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.htitle{font-family:'Playfair Display',serif;font-size:14px;color:var(--gold);letter-spacing:3px;text-transform:uppercase;}
+.hsub{font-size:10px;color:var(--tdim);letter-spacing:1px;margin-top:2px;}
+.viewbadge{display:flex;align-items:center;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);border-radius:6px;padding:6px 12px;font-size:10px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;}
+.hbtn{background:transparent;border:1px solid var(--border);border-radius:6px;padding:6px 12px;color:var(--tdim);font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;cursor:pointer;letter-spacing:1px;text-transform:uppercase;transition:all .2s;}
+.hbtn:hover{border-color:rgba(16,185,129,.4);color:var(--gold);}
+.wrap{max-width:1320px;margin:0 auto;padding:30px 36px;}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px;}
+.scard{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px;text-align:center;}
+.sval{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--gold);}
+.slbl{font-size:10px;color:var(--tdim);margin-top:3px;letter-spacing:1px;text-transform:uppercase;}
+.section-title{font-family:'Playfair Display',serif;font-size:19px;margin-bottom:4px;}
+.section-sub{font-size:11px;color:var(--tdim);margin-bottom:18px;}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;}
+.scard2{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;cursor:pointer;transition:all .3s;position:relative;overflow:hidden;}
+.scard2::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity .3s;}
+.scard2:hover{border-color:rgba(16,185,129,.3);transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.4);}
+.scard2:hover::before{opacity:1;}
+.scard2.me{border-color:rgba(16,185,129,.4);}
+.me-tag{position:absolute;top:12px;right:12px;font-size:8px;background:rgba(16,185,129,.15);color:var(--gold);border:1px solid rgba(16,185,129,.3);border-radius:10px;padding:2px 8px;letter-spacing:1px;text-transform:uppercase;}
+.ctop{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;}
+.avatar{width:40px;height:40px;background:linear-gradient(135deg,var(--dark4),var(--dark3));border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:14px;color:var(--gold);font-weight:600;flex-shrink:0;}
+.sbadge{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;color:var(--tmuted);}
+.sbadge.s{color:var(--gold);}
+.sbadge span{font-size:11px;font-weight:400;color:var(--tmuted);}
+.sname{font-size:14px;font-weight:600;}
+.srole{display:inline-block;margin-top:4px;font-size:9px;color:var(--gold);background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.15);border-radius:4px;padding:2px 7px;letter-spacing:1px;text-transform:uppercase;}
+.cbadge{display:inline-flex;align-items:center;gap:4px;margin-top:7px;font-size:10px;padding:2px 8px;border-radius:10px;border:1px solid;}
+.cdone{color:var(--green);border-color:rgba(46,204,113,.3);background:rgba(46,204,113,.06);}
+.cnone{color:var(--tmuted);border-color:var(--border);}
+.cbar{margin-top:12px;}
+.cbarbg{height:3px;background:var(--border);border-radius:2px;overflow:hidden;}
+.cbarfill{height:100%;border-radius:2px;transition:width .5s ease;}
+.cbarlbl{display:flex;justify-content:space-between;margin-top:5px;font-size:10px;color:var(--tmuted);}
+.hmini{display:flex;gap:5px;align-items:center;margin-top:8px;flex-wrap:wrap;}
+.hdot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;border:1px solid;}
+.cdate{margin-top:6px;font-size:10px;color:var(--tmuted);}
+.tapview{margin-top:10px;font-size:10px;color:var(--gold);text-align:center;opacity:.7;}
+.rank-badge{position:absolute;top:14px;left:14px;font-family:'Playfair Display',serif;font-size:13px;color:var(--tmuted);}
+.view{display:none;}.view.active{display:block;}
+.loading-full{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px;color:var(--tdim);}
+.spinner{width:32px;height:32px;border:2px solid var(--border);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:14px;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---- OUTLET SELECT ---- */
+#outlet-screen{position:fixed;inset:0;background:#0A0A0A;z-index:998;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:40px 20px;}
+body.light #outlet-screen{background:#F5F5F0;}
+.os-inner{width:100%;max-width:1000px;text-align:center;}
+.os-logo{width:56px;height:56px;border:1.5px solid #2A2A2A;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;}
+body.light .os-logo{border-color:#D0D0C8;}
+.os-title{font-family:'Playfair Display',serif;font-size:22px;color:#10B981;letter-spacing:3px;text-transform:uppercase;}
+.os-sub{font-size:10px;color:#555;letter-spacing:2px;margin-top:6px;margin-bottom:14px;text-transform:uppercase;}
+body.light .os-sub{color:#888;}
+.os-view-note{font-size:11px;color:var(--gold);letter-spacing:1px;margin-bottom:30px;opacity:.8;}
+.os-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-bottom:30px;}
+.os-card{background:#161616;border:1px solid #2A2A2A;border-radius:14px;padding:28px 20px;cursor:pointer;transition:all .28s;position:relative;overflow:hidden;}
+body.light .os-card{background:#FFFFFF;border-color:#E0DACE;}
+.os-card:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(0,0,0,.5);}
+.os-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;opacity:.7;}
+.os-icon{font-size:32px;margin-bottom:12px;}
+.os-name{font-family:'Playfair Display',serif;font-size:17px;color:#F0EDE8;}
+body.light .os-name{color:#1A1A1A;}
+.os-hint{font-size:9px;color:#555;letter-spacing:2px;text-transform:uppercase;margin-top:6px;}
+.os-credit{margin-top:28px;font-size:10px;color:#333;letter-spacing:1px;}
+body.light .os-credit{color:#AAA;}
+
+/* ---- PASSWORD ---- */
+#pass-screen{display:none;position:fixed;inset:0;background:#0A0A0A;z-index:999;align-items:center;justify-content:center;padding:20px;}
+body.light #pass-screen{background:#F5F5F0;}
+#pass-screen.show{display:flex;}
+.ps-inner{width:100%;max-width:380px;text-align:center;}
+.ps-icon{font-size:44px;margin-bottom:14px;}
+.ps-name{font-family:'Playfair Display',serif;font-size:22px;color:#10B981;letter-spacing:2px;}
+.ps-sub{font-size:10px;color:#555;letter-spacing:2px;margin-top:6px;margin-bottom:30px;text-transform:uppercase;}
+body.light .ps-sub{color:#888;}
+#pass-input{width:100%;padding:13px 16px;background:#161616;border:1px solid #2A2A2A;border-radius:8px;color:#F0EDE8;font-family:'DM Sans',sans-serif;font-size:14px;outline:none;text-align:center;letter-spacing:3px;transition:border-color .2s;}
+body.light #pass-input{background:#FFFFFF;border-color:#D0D0C8;color:#1A1A1A;}
+#pass-input:focus{border-color:#10B981;}
+#pass-err{font-size:11px;color:#E74C3C;margin-top:10px;min-height:16px;}
+#pass-btn{margin-top:12px;width:100%;padding:13px;background:linear-gradient(135deg,#0B7355,#10B981);border:none;border-radius:8px;color:#fff;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;cursor:pointer;letter-spacing:1px;}
+.ps-back{margin-top:16px;background:none;border:none;color:#555;font-family:'DM Sans',sans-serif;font-size:11px;cursor:pointer;letter-spacing:1px;}
+.ps-back:hover{color:#10B981;}
+
+/* ---- DETAIL MODAL ---- */
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:1500;align-items:center;justify-content:center;padding:20px;}
+.modal-ov.show{display:flex;}
+.modal{background:var(--dark3);border:1px solid var(--border);border-radius:14px;max-width:820px;width:100%;max-height:88vh;overflow-y:auto;}
+body.light .modal{background:#F0EDE8;}
+.mhead{padding:22px 26px;border-bottom:1px solid var(--border);background:linear-gradient(90deg,rgba(16,185,129,.05),transparent);display:flex;justify-content:space-between;align-items:flex-start;position:sticky;top:0;backdrop-filter:blur(8px);}
+.mclose{background:none;border:1px solid var(--border);border-radius:6px;width:30px;height:30px;color:var(--tdim);cursor:pointer;font-size:16px;}
+.mclose:hover{border-color:var(--gold);color:var(--gold);}
+.mbody{padding:22px 26px;}
+.hlist{display:flex;flex-direction:column;gap:12px;}
+.hentry{background:var(--dark3);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+.hehdr{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;cursor:pointer;}
+.hehdr:hover{background:rgba(16,185,129,.04);}
+.heleft{display:flex;align-items:center;gap:12px;}
+.henum{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;background:rgba(16,185,129,.1);color:var(--gold);border:1px solid rgba(16,185,129,.2);}
+.hedate{font-size:13px;font-weight:600;}
+.hesub{font-size:10px;color:var(--tmuted);margin-top:2px;}
+.heright{display:flex;align-items:center;gap:10px;}
+.hescore{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;}
+.hegrade{font-size:10px;font-weight:600;}
+.hetrend{font-size:13px;}
+.hebtn{font-size:10px;color:var(--tdim);background:none;border:1px solid var(--border);border-radius:5px;padding:4px 9px;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.hebtn:hover{border-color:var(--gold);color:var(--gold);}
+.hebody{display:none;padding:0 16px 14px;border-top:1px solid var(--border);}
+.hebody.open{display:block;}
+.hcatgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:7px;margin-top:10px;}
+.hcatitem{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:9px 11px;}
+.hcatname{font-size:9px;color:var(--tdim);letter-spacing:1px;text-transform:uppercase;margin-bottom:3px;}
+.hcatscore{font-size:15px;font-weight:700;font-family:'Playfair Display',serif;}
+.empty{text-align:center;padding:44px;color:var(--tmuted);font-size:13px;}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr);}.wrap{padding:16px;}.header{padding:12px 16px;}}
+</style>
+</head>
+<body>
+
+<!-- OUTLET SELECT -->
+<div id="outlet-screen">
+  <div class="os-inner">
+    <div class="os-logo"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 13.5l-2.6 5.8 3.6-.8 1.5 3.3 2.3-5.2" fill="#E74C3C" stroke="#c0392b" stroke-width="0.6"/><path d="M15.5 13.5l2.6 5.8-3.6-.8-1.5 3.3-2.3-5.2" fill="#3498DB" stroke="#2471a3" stroke-width="0.6"/><circle cx="12" cy="9" r="6.3" fill="#F1C40F" stroke="#D4A017" stroke-width="0.8"/><circle cx="12" cy="9" r="4.4" fill="none" stroke="#D4A017" stroke-width="0.6"/><path d="M12 5.6l1.02 2.06 2.28.33-1.65 1.6.39 2.27L12 10.86l-2.04 1.07.39-2.27-1.65-1.6 2.28-.33z" fill="#fff6d5" stroke="#D4A017" stroke-width="0.4"/></svg></div>
+    <div class="os-title">Service Excellence</div>
+    <div class="os-sub">Evaluation System</div>
+    <div class="os-view-note">👁 Staff View — Scores Only</div>
+    <div class="os-grid" id="os-grid">
+      <div style="grid-column:1/-1;padding:50px;color:#555;"><div class="spinner" style="margin:0 auto 14px;"></div>Loading outlets...</div>
+    </div>
+    <div class="os-credit">Created by Ahmed Ehab</div>
+  </div>
+</div>
+
+<!-- PASSWORD -->
+<div id="pass-screen">
+  <div class="ps-inner">
+    <div class="ps-icon" id="ps-icon">🛎️</div>
+    <div class="ps-name" id="ps-name">Room Service</div>
+    <div class="ps-sub">Enter Outlet Password</div>
+    <input id="pass-input" type="password" placeholder="Password" onkeydown="if(event.key==='Enter')submitPass()">
+    <div id="pass-err"></div>
+    <button id="pass-btn" onclick="submitPass()">VIEW SCORES</button>
+    <button class="ps-back" onclick="backToOutlets()">← Back to outlets</button>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal-ov" id="detail-modal" onclick="if(event.target.id==='detail-modal')closeDetail()">
+  <div class="modal">
+    <div class="mhead">
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-size:20px;" id="dt-name">—</div>
+        <div style="font-size:11px;color:var(--tdim);margin-top:3px;" id="dt-role">—</div>
+      </div>
+      <button class="mclose" onclick="closeDetail()">✕</button>
+    </div>
+    <div class="mbody" id="dt-body"></div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="header" id="app-header" style="display:none;">
+  <div class="hbrand">
+    <div class="hlogo" id="h-icon"></div>
+    <div><div class="htitle">Service Excellence</div><div class="hsub" id="h-sub">Evaluation System</div></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;">
+    <button class="hbtn" id="theme-btn" onclick="toggleTheme()" style="min-width:80px;">☀️ Light</button>
+    <button class="hbtn" onclick="logout()">↩ Switch Outlet</button>
+    <div class="viewbadge">👁 View Only</div>
+  </div>
+</div>
+
+<!-- APP -->
+<div class="wrap" id="app-wrap" style="display:none;">
+  <div class="stats">
+    <div class="scard"><div class="sval" id="st-total">—</div><div class="slbl">Team Members</div></div>
+    <div class="scard"><div class="sval" id="st-ev">0</div><div class="slbl">Evaluated</div></div>
+    <div class="scard"><div class="sval" id="st-av">—</div><div class="slbl">Team Average</div></div>
+    <div class="scard"><div class="sval" id="st-tp" style="font-size:14px;padding-top:5px;">—</div><div class="slbl">Top Score</div></div>
+  </div>
+  <div class="section-title" id="team-title">Team Scores</div>
+  <div class="section-sub">Tap any team member to see their full breakdown and history</div>
+  <div class="dgrid" id="dgrid"><div class="loading-full"><div class="spinner"></div>Loading scores...</div></div>
+  <div style="text-align:center;margin-top:40px;padding-top:20px;border-top:1px solid var(--border);font-size:10px;color:var(--tmuted);letter-spacing:2px;text-transform:uppercase;">Created by Ahmed Ehab</div>
+</div>
+
+<script>
+var SB_URL='https://wlykqzxsrrqkdidjqugx.supabase.co';
+var SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndseWtxenhzcnJxa2RpZGpxdWd4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM1NjI5MjMsImV4cCI6MjA4OTEzODkyM30.jO2MZ7RzoriB5Gf4nxIT4YhmOTXU6GNwfg26Ezd-594';
+
+async function sbFetch(path){
+  var r=await fetch(SB_URL+'/rest/v1/'+path,{headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}});
+  var t=await r.text();return t?JSON.parse(t):[];
+}
+async function sbRpc(fn,args){
+  var r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args||{})});
+  if(!r.ok)throw new Error('rpc');var t=await r.text();return t?JSON.parse(t):null;
+}
+
+var OUTLET=null,CR=[],TC=0,STAFF=[],D={},_pendingOutlet=null;
+
+function ini(n){var p=String(n||'').trim().split(/\s+/).filter(Boolean);if(!p.length)return '?';return ((p[0][0]||'')+(p.length>1?(p[1][0]||''):'')).toUpperCase();}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function fds(iso){if(!iso)return '';return new Date(iso).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});}
+function gc(p){return p>=90?'#2ECC71':p>=75?'#10B981':p>=60?'#F39C12':'#E74C3C';}
+function gg(p){return p>=90?'⭐ Excellent':p>=75?'✓ Very Good':p>=60?'△ Acceptable':'✗ Needs Improvement';}
+
+function calcSc(obj){var y=0,n=0,a=0;for(var i=0;i<CR.length;i++)for(var j=0;j<CR[i].items.length;j++){var v=obj[CR[i].items[j].id];if(v==='yes')y++;else if(v==='no')n++;else if(v==='na')a++;}var t=y+n;if(!t)return null;return{pct:Math.round(y/t*100),y:y,n:n,a:a};}
+function calcCat(obj,cat){var y=0,n=0;for(var i=0;i<cat.items.length;i++){if(obj[cat.items[i].id]==='yes')y++;else if(obj[cat.items[i].id]==='no')n++;}var t=y+n;return t?Math.round(y/t*100):null;}
+function histSc(snap){if(snap&&snap.__snap)return snap.__snap;return calcSc(snap||{});}
+function histCat(snap,catName){if(snap&&snap.__snap&&snap.__snap.cats)return (catName in snap.__snap.cats)?snap.__snap.cats[catName]:null;var c=null;for(var i=0;i<CR.length;i++)if(CR[i].cat===catName)c=CR[i];return c?calcCat(snap||{},c):null;}
+function trend(id){var h=D[id]?D[id].hist:[];if(h.length<2)return null;var p=histSc(h[h.length-2]),c=histSc(h[h.length-1]);if(!p||!c)return null;var d=c.pct-p.pct;return{a:d>0?'↑':d<0?'↓':'→',col:d>0?'#2ECC71':d<0?'#E74C3C':'#888',d:Math.abs(d)};}
+function ensure(id){if(!D[id])D[id]={cur:{},hist:[]};}
+
+/* THEME */
+function toggleTheme(){var l=document.body.classList.toggle('light');var b=document.getElementById('theme-btn');if(b)b.textContent=l?'🌙 Dark':'☀️ Light';localStorage.setItem('sv_theme',l?'light':'dark');}
+function loadTheme(){if(localStorage.getItem('sv_theme')==='light'){document.body.classList.add('light');var b=document.getElementById('theme-btn');if(b)b.textContent='🌙 Dark';}}
+
+/* OUTLET SELECT */
+async function loadOutlets(){
+  try{
+    var outs=await sbFetch('outlets?order=created_at.asc&select=id,slug,name,color,icon');
+    var g=document.getElementById('os-grid');g.innerHTML='';
+    outs.forEach(function(o){
+      var c=document.createElement('div');c.className='os-card';c.style.borderColor=(o.color||'#10B981')+'33';
+      c.innerHTML='<div class="os-icon">'+(o.icon||'🏛️')+'</div><div class="os-name">'+esc(o.name)+'</div><div class="os-hint">View →</div>';
+      var bar=document.createElement('div');bar.style.cssText='position:absolute;top:0;left:0;right:0;height:3px;background:'+(o.color||'#10B981')+';opacity:.7;';c.appendChild(bar);
+      c.onclick=function(){openPass(o);};
+      g.appendChild(c);
+    });
+  }catch(e){document.getElementById('os-grid').innerHTML='<div style="grid-column:1/-1;color:#E74C3C;padding:40px;">Connection error. Please refresh.</div>';}
+}
+function openPass(o){
+  _pendingOutlet=o;
+  document.getElementById('ps-icon').textContent=o.icon||'🏛️';
+  document.getElementById('ps-name').textContent=o.name;
+  document.getElementById('pass-input').value='';
+  document.getElementById('pass-err').textContent='';
+  document.getElementById('pass-screen').classList.add('show');
+  setTimeout(function(){document.getElementById('pass-input').focus();},100);
+}
+function backToOutlets(){document.getElementById('pass-screen').classList.remove('show');_pendingOutlet=null;}
+async function submitPass(){
+  var v=document.getElementById('pass-input').value;
+  var err=document.getElementById('pass-err'),btn=document.getElementById('pass-btn');
+  if(!v){err.textContent='Please enter the password.';return;}
+  btn.textContent='Checking...';btn.disabled=true;
+  var ok=false;
+  try{ok=await sbRpc('verify_view_password',{p_outlet_id:_pendingOutlet.id,p_password:v})===true;}
+  catch(e){err.textContent='Connection error.';btn.textContent='VIEW SCORES';btn.disabled=false;return;}
+  btn.textContent='VIEW SCORES';btn.disabled=false;
+  if(!ok){err.textContent='Incorrect password.';document.getElementById('pass-input').value='';return;}
+  OUTLET=_pendingOutlet;
+  document.getElementById('pass-screen').classList.remove('show');
+  document.getElementById('outlet-screen').style.display='none';
+  document.getElementById('app-header').style.display='flex';
+  document.getElementById('app-wrap').style.display='block';
+  document.getElementById('h-icon').textContent=OUTLET.icon||'';
+  document.getElementById('h-sub').textContent=OUTLET.name+' — Evaluation System';
+  document.getElementById('team-title').textContent=esc(OUTLET.name)+' Team Scores';
+  document.title='Staff View | '+OUTLET.name;
+  init();
+}
+function logout(){location.reload();}
+
+/* LOAD */
+async function loadCriteria(){
+  var rows=await sbFetch('criteria?outlet_id=eq.'+OUTLET.id+'&order=display_order.asc&select=*');
+  CR=[];TC=0;var map={};
+  rows.forEach(function(r){if(!map[r.category]){map[r.category]={cat:r.category,items:[]};CR.push(map[r.category]);}map[r.category].items.push({id:r.code,t:r.item_text,tag:r.tag||''});});
+  for(var i=0;i<CR.length;i++)TC+=CR[i].items.length;
+}
+async function loadData(){
+  var staff=await sbFetch('employees?outlet_id=eq.'+OUTLET.id+'&is_active=eq.true&order=created_at.asc&select=*');
+  STAFF=staff.map(function(s){return{id:s.id,name:s.name,role:s.position||'Server',shift:s.department||'',photo_url:s.photo_url||null};});
+  var evals=await sbFetch('evaluations?outlet_id=eq.'+OUTLET.id+'&order=created_at.asc&select=*');
+  D={};
+  for(var i=0;i<STAFF.length;i++)ensure(STAFF[i].id);
+  for(var i=0;i<evals.length;i++){
+    var ev=evals[i],sid=ev.employee_id;if(!D[sid])D[sid]={cur:{},hist:[]};
+    var sc=ev.scores?JSON.parse(ev.scores):{};sc.__date=ev.created_at;
+    if(ev.is_current)D[sid].cur=sc;else D[sid].hist.push(sc);
+  }
+}
+
+function renderDB(){
+  var g=document.getElementById('dgrid');
+  var active=STAFF.slice();
+  // rank by current score desc
+  var scored=[];active.forEach(function(st){var sc=calcSc(D[st.id]?D[st.id].cur:{});scored.push({st:st,sc:sc});});
+  scored.sort(function(a,b){return (b.sc?b.sc.pct:-1)-(a.sc?a.sc.pct:-1);});
+
+  var ev=0,tot=0,topP=0,topN='—';
+  document.getElementById('st-total').textContent=active.length;
+  if(!active.length){g.innerHTML='<div class="empty">No team members yet.</div>';return;}
+  g.innerHTML='';
+  scored.forEach(function(row,idx){
+    var st=row.st,sc=row.sc,dat=D[st.id]||{cur:{},hist:[]};
+    if(sc){ev++;tot+=sc.pct;if(sc.pct>topP){topP=sc.pct;topN=st.name.split(' ').slice(0,2).join(' ')+' ('+sc.pct+'%)';}}
+    var cbHtml=sc?'<span class="cbadge cdone">✓ Evaluated</span>':'<span class="cbadge cnone">Not evaluated</span>';
+    var hmini='';
+    if(dat.hist.length>0){var rec=dat.hist.slice(-4);hmini='<div class="hmini">';rec.forEach(function(r){var hs=histSc(r);if(hs)hmini+='<div class="hdot" style="color:'+gc(hs.pct)+';border-color:'+gc(hs.pct)+'44;background:'+gc(hs.pct)+'11;">'+hs.pct+'</div>';});if(dat.hist.length>4)hmini+='<span style="font-size:10px;color:var(--tmuted);">+'+(dat.hist.length-4)+'</span>';hmini+='</div>';}
+    var tr=trend(st.id);var trHtml=tr?'<span style="color:'+tr.col+';font-size:11px;margin-left:6px;">'+tr.a+' '+tr.d+'%</span>':'';
+    var avatarHtml=st.photo_url?'<div class="avatar" style="background-image:url('+st.photo_url+');background-size:cover;background-position:center;"></div>':'<div class="avatar">'+ini(st.name)+'</div>';
+    var rankHtml=sc?'<div class="rank-badge">#'+(idx+1)+'</div>':'';
+    var card=document.createElement('div');card.className='scard2';
+    card.innerHTML=rankHtml
+      +'<div class="ctop" style="margin-left:'+(sc?'22px':'0px')+';">'+avatarHtml+'<div class="sbadge '+(sc?'s':'')+'">'+(sc?sc.pct+'<span>%</span>':'—')+(sc?trHtml:'')+'</div></div>'
+      +'<div class="sname">'+esc(st.name)+'</div><div class="srole">'+esc(st.role)+(st.shift?' · '+esc(st.shift):'')+'</div>'+cbHtml
+      +(sc?'<div class="cbar"><div class="cbarbg"><div class="cbarfill" style="width:'+sc.pct+'%;background:linear-gradient(90deg,'+gc(sc.pct)+'88,'+gc(sc.pct)+')"></div></div><div class="cbarlbl"><span>✓ '+sc.y+'</span><span>✗ '+sc.n+'</span><span style="color:'+gc(sc.pct)+';font-weight:600;">'+gg(sc.pct)+'</span></div></div>':'')
+      +hmini+(dat.cur.__date?'<div class="cdate">Last: '+fds(dat.cur.__date)+'</div>':'')
+      +'<div class="tapview">Tap to view details →</div>';
+    card.onclick=function(){openDetail(st.id);};
+    g.appendChild(card);
+  });
+  document.getElementById('st-ev').textContent=ev;
+  document.getElementById('st-av').textContent=ev?Math.round(tot/ev)+'%':'—';
+  document.getElementById('st-tp').textContent=topP>0?topN:'—';
+}
+
+/* DETAIL (read-only history + breakdown) */
+function openDetail(id){
+  ensure(id);var st=STAFF.find(function(s){return s.id===id;});if(!st)return;
+  document.getElementById('dt-name').textContent=st.name;
+  document.getElementById('dt-role').textContent=st.role+(st.shift?' · '+st.shift+' Shift':'');
+  var body=document.getElementById('dt-body');
+  var cur=D[id].cur,curSc=calcSc(cur);
+  var html='';
+  // current evaluation breakdown
+  if(curSc){
+    html+='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">'
+      +'<div style="font-size:11px;color:var(--tdim);letter-spacing:1px;text-transform:uppercase;">Current Evaluation</div>'
+      +'<div style="font-family:\'Playfair Display\',serif;font-size:26px;font-weight:700;color:'+gc(curSc.pct)+';">'+curSc.pct+'%</div></div>';
+    html+='<div class="hcatgrid" style="margin-bottom:22px;">';
+    CR.forEach(function(c){var cp=calcCat(cur,c);html+='<div class="hcatitem"><div class="hcatname">'+esc(c.cat)+'</div><div class="hcatscore" style="color:'+(cp!==null?gc(cp):'var(--tmuted)')+';">'+(cp!==null?cp+'%':'—')+'</div></div>';});
+    html+='</div>';
+  } else {
+    html+='<div class="empty" style="padding:24px;">No current evaluation yet.</div>';
+  }
+  // history
+  var hist=D[id].hist;
+  if(hist.length){
+    html+='<div style="font-size:11px;color:var(--tdim);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;">History — '+hist.length+' evaluation'+(hist.length!==1?'s':'')+'</div><div class="hlist">';
+    var rev=hist.slice().reverse();
+    for(var ri=0;ri<rev.length;ri++){
+      var snap=rev[ri],sc=histSc(snap);if(!sc)continue;
+      var origIdx=hist.length-1-ri,num=hist.length-ri,col=gc(sc.pct);
+      var trHtml='';
+      if(origIdx>0){var prev=histSc(hist[origIdx-1]);if(prev){var dd=sc.pct-prev.pct,aa=dd>0?'↑':dd<0?'↓':'→',cc=dd>0?'#2ECC71':dd<0?'#E74C3C':'#888';trHtml='<div class="hetrend" style="color:'+cc+';">'+aa+' '+(dd>0?'+':'')+dd+'%</div>';}}
+      var catNames=(snap.__snap&&snap.__snap.cats)?Object.keys(snap.__snap.cats):CR.map(function(c){return c.cat;});
+      var cats='';catNames.forEach(function(cn){var cp=histCat(snap,cn);cats+='<div class="hcatitem"><div class="hcatname">'+esc(cn)+'</div><div class="hcatscore" style="color:'+(cp!==null?gc(cp):'var(--tmuted)')+';">'+(cp!==null?cp+'%':'—')+'</div></div>';});
+      html+='<div class="hentry"><div class="hehdr" onclick="toggleHE(\''+id+'\','+origIdx+')">'
+        +'<div class="heleft"><div class="henum">#'+num+'</div><div><div class="hedate">'+fds(snap.__date)+'</div><div class="hesub">'+sc.y+' Yes / '+sc.n+' No / '+sc.a+' N/A</div></div></div>'
+        +'<div class="heright">'+trHtml+'<div style="text-align:right;"><div class="hescore" style="color:'+col+';">'+sc.pct+'%</div><div class="hegrade" style="color:'+col+';">'+gg(sc.pct)+'</div></div>'
+        +'<button class="hebtn" id="hbtn-'+id+'-'+origIdx+'" onclick="toggleHE(\''+id+'\','+origIdx+');return false;">Details</button></div></div>'
+        +'<div class="hebody" id="hb-'+id+'-'+origIdx+'"><div class="hcatgrid">'+cats+'</div></div></div>';
+    }
+    html+='</div>';
+  }
+  body.innerHTML=html;
+  document.getElementById('detail-modal').classList.add('show');
+}
+function toggleHE(id,idx){var b=document.getElementById('hb-'+id+'-'+idx),btn=document.getElementById('hbtn-'+id+'-'+idx);if(!b)return;var o=b.classList.toggle('open');if(btn)btn.textContent=o?'Close':'Details';}
+function closeDetail(){document.getElementById('detail-modal').classList.remove('show');}
+
+async function init(){
+  document.getElementById('dgrid').innerHTML='<div class="loading-full"><div class="spinner"></div>Loading scores...</div>';
+  await loadCriteria();await loadData();renderDB();
+}
+
+loadTheme();
+loadOutlets();
+</script>
+</body>
+</html>
